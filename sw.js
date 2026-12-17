@@ -1,9 +1,9 @@
 // Offline cache pro Byznys právo. Při změně obsahu zvyš číslo verze.
-const V = 'bp-v1';
+const V = 'bp-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  ...Array.from({ length: 12 }, (_, i) => 'data/u' + String(i + 1).padStart(2, '0') + '.js')
+  ...Array.from({ length: 12 }, (_, i) => 'data/u' + String(i + 1).padStart(2, '0') + '.js'), 'data/recap.js'
 ];
 
 self.addEventListener('install', e => {

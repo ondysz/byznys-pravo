@@ -102,5 +102,16 @@ x:[
 ['t','Daňové doklady plátce DPH se uchovávají ___ let.',['10','deset'],'U DPH je lhůta delší.','číslo'],
 ['t','Účetní doklady se uchovávají aspoň ___ let.',['5','pět','pet'],'Počítá se od konce účetního období.','číslo'],
 ['t','Mzdové listy se uchovávají ___ let.',['30','třicet','tricet'],'Kvůli důchodovému pojištění.','číslo'],
-['p','Spoj dokument s dobou archivace.',[['Účetní doklad','5 let'],['Doklad k DPH','10 let'],['Mzdový list','30 let'],['Lhůta pro doměření daně','Obvykle 3 roky']]]]}
+['p','Spoj dokument s dobou archivace.',[['Účetní doklad','5 let'],['Doklad k DPH','10 let'],['Mzdový list','30 let'],['Lhůta pro doměření daně','Obvykle 3 roky']]]]},
+{id:'d_typy',t:'Typy dokladů',s:'Faktura, proforma, dobropis a spol.',c:[
+'**Faktura** dokládá, co ti kdo dluží za zboží nebo službu. U plátce DPH je to **daňový doklad**. **Zálohová faktura** (proforma) je jen výzva k platbě předem a daňovým dokladem není.',
+'**Pohledávka** není papír, ale **peníze, které ti někdo dluží**. Opakem je **závazek**, tedy co dlužíš ty. Vydaná faktura = tvoje pohledávka, přijatá faktura = tvůj závazek.',
+'**Dobropis** snižuje původní částku (vrácené zboží, sleva), **vrubopis** ji zvyšuje. **Účtenka** dokládá zaplacení, **pokladní doklad** pohyb hotovosti v pokladně a **dodací list** předání zboží.'],
+x:[
+['c','Vystavíš firmě fakturu na 5 000 Kč se splatností 14 dní. Co pro tebe ta částka je, než zaplatí?',['Pohledávka','Závazek','Dobropis','Daň'],'Dokud nezaplatí, dluží ti ji. To je pohledávka.'],
+['c','Dodavatel ti pošle proformu. Smíš si z ní jako plátce odečíst DPH?',['Ne, proforma není daňový doklad','Ano, vždy','Ano, když ji zaplatíš hotově','Jen v prosinci'],'Odpočet uplatníš až z daňového dokladu, třeba z dokladu k přijaté platbě.'],
+['c','Dodavatel ti omylem fakturoval o 1 000 Kč méně, než jste se dohodli. Jaký doklad pošle?',['Vrubopis','Dobropis','Upomínku','Dodací list'],'Vrubopis částku zvyšuje, dobropis snižuje.'],
+['t','Peníze, které dlužíš ty, jsou tvůj ___.',['závazek','zavazek','závazky','zavazky'],'Opak pohledávky.','jedno slovo'],
+['t','Výzva k platbě předem, která není daňovým dokladem, je zálohová faktura neboli ___.',['proforma','pro forma','proformu'],'Daňový doklad přichází až po zaplacení nebo dodání.','jedno slovo'],
+['p','Spoj doklad s významem.',[['Vydaná faktura','Tvoje pohledávka'],['Přijatá faktura','Tvůj závazek'],['Dodací list','Předání zboží'],['Pokladní doklad','Pohyb hotovosti']]]]}
 ]});

@@ -102,5 +102,17 @@ x:[
 ['t','Kurz vyhlašuje Česká ___ banka.',['národní','narodni'],'Zkratka ČNB.','jedno slovo'],
 ['t','Rozdíly mezi kurzem při faktuře a při platbě jsou ___ rozdíly.',['kurzové','kurzove'],'Mohou být ziskem i ztrátou.','jedno slovo'],
 ['t','Kurz platný pro celý rok se jmenuje ___ kurz.',['jednotný','jednotny'],'Vyhlašuje ho Generální finanční ředitelství.','jedno slovo'],
-['p','Spoj pojem s významem.',[['Denní kurz','Kurz ČNB k danému dni'],['Jednotný kurz','Jeden kurz na rok'],['Kurzový rozdíl','Změna kurzu do zaplacení'],['Poplatek za směnu','Skrytý náklad']]]]}
+['p','Spoj pojem s významem.',[['Denní kurz','Kurz ČNB k danému dni'],['Jednotný kurz','Jeden kurz na rok'],['Kurzový rozdíl','Změna kurzu do zaplacení'],['Poplatek za směnu','Skrytý náklad']]]]},
+{id:'z_rc',t:'Služby ze zahraničí',s:'Reverse charge a identifikovaná osoba',c:[
+'Když si jako podnikatel koupíš **službu od zahraniční firmy**, třeba reklamu od Mety nebo Googlu z Irska, DPH ti na faktuře nenaúčtují. Daň **přiznáváš sám**. Tomu se říká **přenesení daňové povinnosti** (reverse charge).',
+'**Plátce** z ceny přizná 21 % DPH a zároveň si ji obvykle hned **odečte**. Výsledek je nula, ale v přiznání a kontrolním hlášení to být musí.',
+'**Neplátce** se už první takovou službou stává **identifikovanou osobou**. Do **15 dnů** se registruje a odvede 21 % DPH **bez nároku na odpočet**. Přiznání podává jen za měsíce, kdy službu přijal, do 25. dne dalšího měsíce. Plátcem tím nestává.'],
+x:[
+['c','Jsi neplátce a 10. března ti Meta z Irska vyúčtuje reklamu za 2 000 Kč bez DPH. Co z toho plyne?',['Do 15 dnů se registruješ jako identifikovaná osoba a odvedeš 420 Kč','Nic, jsi neplátce','Staneš se plátcem DPH na všechno','DPH zaplatí Meta'],'Rozhoduje už první přijatá služba, žádný limit tu není.'],
+['c','Jsi plátce a koupíš reklamu od Googlu z Irska za 10 000 Kč. Kolik tě DPH nakonec stojí?',['Obvykle nic, přiznáš 2 100 Kč a hned si je odečteš','2 100 Kč','10 000 Kč','4 200 Kč'],'Plátce s nárokem na odpočet má výsledek nulový, jen to musí vykázat.'],
+['c','Proč je pro neplátce reklama ze zahraničí o 21 % dražší, než ukazuje faktura?',['Musí z ní odvést DPH a nemůže si ji odečíst','Kvůli kurzu','Kvůli clu','Není dražší'],'Identifikovaná osoba nemá nárok na odpočet.'],
+['t','Postup, kdy DPH přiznává odběratel místo dodavatele, se anglicky jmenuje reverse ___.',['charge'],'Česky přenesení daňové povinnosti.','jedno slovo'],
+['t','Neplátce se po přijetí služby ze zahraničí registruje do ___ dnů.',['15','patnácti','patnacti'],'Jako identifikovaná osoba.','číslo'],
+['t','Neplátce za reklamu z Irska za 1 000 Kč odvede DPH ___ Kč.',['210'],'21 % z 1 000 Kč, bez odpočtu.','číslo'],
+['p','Spoj situaci s povinností.',[['Plátce a služba z EU','Přizná a hned odečte'],['Neplátce a služba z EU','Identifikovaná osoba'],['Registrace','Do 15 dnů'],['Přiznání k DPH','Do 25. dne dalšího měsíce']]]]}
 ]});

@@ -257,9 +257,12 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focu
 <script src="data/u10.js"></script>
 <script src="data/u11.js"></script>
 <script src="data/u12.js"></script>
+<script src="data/recap.js"></script>
 <script>
 {
 const U=(window.UNITS||[]).filter(u=>u&&Array.isArray(u.L));
+(window.RECAPS||[]).forEach(r=>{const u=U[r.u];if(u&&!u.L.some(x=>x.id===r.id))u.L.push(Object.assign({recap:true},r))});
+const pl=(n,a,b,c)=>n+' '+(n===1?a:n>=2&&n<=4?b:c);
 const L=[];U.forEach((u,ui)=>u.L.forEach((l,j)=>L.push(Object.assign({u:ui,j},l))));
 const LB=ui=>U[ui]&&U[ui].bonus?'★':String(ui+1);
 const BY={};L.forEach((l,i)=>BY[l.id]=i);
@@ -290,6 +293,7 @@ const lev=(a,b)=>{if(Math.abs(a.length-b.length)>1)return 9;const d=[];for(let i
 function judge(v,ans){const u=norm(v);if(!u)return 0;for(const a0 of ans){const a=norm(a0);if(u===a)return 2;if(/^\d+$/.test(a)&&new RegExp('^'+a+'[a-z]*$').test(u))return 2}for(const a0 of ans){const a=norm(a0);if(a.length>=6&&!/\d/.test(a)&&lev(u,a)<=1)return 1}return 0}
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="11" width="12" height="9" rx="2" fill="currentColor" stroke="none"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>';
+const REP='<svg viewBox="0 0 24 24" fill="none" stroke="var(--c)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg>';
 const XI='<svg viewBox="0 0 24 24" fill="none" stroke="#e6261f" stroke-width="3.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
 const FL='<svg viewBox="0 0 24 24"><path d="M12 1.5c1.2 4.3 5.5 6.3 5.5 11.6a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.2-5 0 2.2 1.1 3.3 2.2 3.3 0-3.3-1.1-6.6 1.1-9.9z" fill="#ff7a00"/></svg>';
 
@@ -324,7 +328,7 @@ function render(first){
   if(l){
     $('hLine').innerHTML='<i>'+LB(l.u)+'</i>'+(u.bonus?'Bonus · ':'')+esc(u.n)+' · stanice '+(l.j+1)+' z '+U[l.u].L.length;
     $('hTitle').textContent=l.t;
-    $('hText').textContent=(did?'Dnešek máš splněný, ale klidně pokračuj. ':'')+l.s+'. Čtyři kartičky a sedm úkolů, zhruba 5 minut.';
+    $('hText').textContent=(did?'Dnešek máš splněný, ale klidně pokračuj. ':'')+l.s+'. '+pl(l.c.length,'kartička','kartičky','kartiček')+' a '+pl(l.x.length,'úkol','úkoly','úkolů')+', zhruba '+Math.max(3,Math.round((l.c.length+l.x.length)/2))+' minut.';
     $('hGo').textContent=did?'Další lekce':'Začít lekci';
   }else{
     $('hLine').innerHTML='<i>★</i>Všechny linky';
@@ -350,8 +354,8 @@ function render(first){
     s+='<div class="unit rv" id="linka-'+(ui+1)+'" style="--c:'+uu.c+';--k:'+uu.k+'"><span class="ub">'+LB(ui)+'</span><div class="ut"><b>'+esc(uu.n)+'</b><span>'+(uu.bonus?'Bonusová linka · ':'')+d+' z '+ids.length+' hotovo</span><i class="up"><i style="width:'+(d/ids.length*100)+'%"></i></i></div></div>';
     ids.forEach(i=>{
       const x=L[i],st=isDone(i)?'done':i===c?'cur':isLock(i)?'lock':'open';
-      const sc=S.done[x.id],sub=st==='done'?'Hotovo'+(typeof sc==='number'?' · '+sc+' %':''):st==='cur'?(did?'Další na řadě':'Dnešní lekce'):st==='lock'?'Zamčeno':'Odemčeno';
-      s+='<button class="st '+(st==='open'?'':st)+' rv" data-i="'+i+'" style="--c:'+uu.c+';--k:'+uu.k+';--x:'+[1,2,1,0][x.j%4]+'"'+(st==='lock'?' aria-disabled="true"':'')+'><span class="dot" style="color:'+(st==='lock'?'var(--mute)':'var(--k)')+'">'+(st==='done'?CHECK:st==='lock'?LOCK:'')+'</span><span class="lb"><b>'+esc(x.t)+'</b><span>'+sub+'</span></span>'+(st==='cur'?'<em class="here">Jsi tady</em>':'')+'</button>';
+      const sc=S.done[x.id],sub=st==='done'?'Hotovo'+(typeof sc==='number'?' · '+sc+' %':''):st==='cur'?(did?'Další na řadě':'Dnešní lekce'):st==='lock'?'Zamčeno':'Odemčeno';const sub2=x.recap&&st!=='done'?(st==='lock'?'Zamčeno · ':'')+x.s:sub;
+      s+='<button class="st '+(st==='open'?'':st)+' rv" data-i="'+i+'" style="--c:'+uu.c+';--k:'+uu.k+';--x:'+[1,2,1,0][x.j%4]+'"'+(st==='lock'?' aria-disabled="true"':'')+'><span class="dot" style="color:'+(st==='lock'?'var(--mute)':'var(--k)')+'">'+(st==='done'?CHECK:st==='lock'?LOCK:x.recap?REP:'')+'</span><span class="lb"><b>'+esc(x.t)+'</b><span>'+sub2+'</span></span>'+(st==='cur'?'<em class="here">Jsi tady</em>':'')+'</button>';
     });
   });
   $('lnav').innerHTML=nav;$('stations').innerHTML=s;
