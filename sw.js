@@ -1,13 +1,13 @@
 // Offline cache pro Byznys právo. Při změně obsahu zvyš číslo verze.
-const V = 'bp-v2';
+const V = 'bp-v3';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  ...Array.from({ length: 12 }, (_, i) => 'data/u' + String(i + 1).padStart(2, '0') + '.js'), 'data/recap.js'
+  ...Array.from({ length: 12 }, (_, i) => 'data/u' + String(i + 1).padStart(2, '0') + '.js'), 'data/recap.js', 'data/shop.js'
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

@@ -8,6 +8,8 @@ Celá appka je statická (HTML, JavaScript, ikony), takže běží na GitHub Pag
 
 - `index.html` – appka
 - `data/u01.js` až `data/u12.js` – obsah lekcí, jedna linka = jeden soubor
+- `data/recap.js` – opakování na konci linek
+- `data/shop.js` – zboží v obchodě (id věcí neměň, ukládají se do postupu)
 - `manifest.webmanifest`, `sw.js`, `icons/` – instalace na plochu a offline režim
 
 ## Přidání na plochu
